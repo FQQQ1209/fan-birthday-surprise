@@ -153,6 +153,8 @@ main{display:none}
 .gift strong{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-weight:400;font-size:17px}
 .gift small{display:block;color:var(--muted);margin-top:7px;font-size:11px}
 .gift-message{min-height:52px;text-align:center;color:#987c68;line-height:1.8;font-size:14px;margin:18px auto 0;max-width:600px}
+.gift-message.note{display:inline-block;box-sizing:border-box;min-height:0;padding:18px 30px;margin:18px auto 0;background:linear-gradient(135deg,#fffdf2,#fff3d8);border:1px dashed #d9b98d;border-radius:5px 5px 12px 5px;box-shadow:0 7px 18px #9d78501a;color:#896d50;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:18px;transform:rotate(-1deg)}
+.gift-message.note:before{content:"♡  一张小纸条  ♡";display:block;margin-bottom:5px;color:#c18e83;font-size:11px;letter-spacing:2px}
 .cake-area{text-align:center;padding:45px 20px 80px}
 .cake-stage{box-sizing:border-box;width:min(100%,660px);max-width:660px;margin:25px auto 0;padding:24px 20px 30px;border-radius:24px;background:linear-gradient(145deg,#fffaf4,#f0dfd1);box-shadow:var(--shadow);border:1px solid #ead8c7;text-align:center}
 .cake-illustration{display:block;box-sizing:border-box;width:100%;max-width:500px;margin:0 auto 8px;filter:drop-shadow(0 12px 15px #8c6a5118);transition:transform .5s ease}
@@ -737,12 +739,11 @@ h1,h2,h3,.section-head h2,.scene-caption h3,.story-bridge h3,.memory-card h3,.gi
 
   <section class="letter">
     <div class="eyebrow">OPEN YOUR PRESENT</div>
-    <h2>拆开三个小小的惊喜</h2>
+    <h2>拆开两份专属小惊喜</h2>
     <p style="color:var(--muted);font-size:13px">~小得盈满，爱逢其时~</p>
     <div class="gifts">
-      <button class="gift" data-gift="希望你新的一岁，想做的事都有勇气开始，想去的地方都能慢慢抵达。"><span class="box-icon">🎁</span><strong>第一份礼物</strong><small>给现在的你</small></button>
-      <button class="gift" data-gift="第二个礼物：是一份刮刮乐，不知道我的运气怎么样~但能遇见你就是我最好的事情了"><span class="box-icon">🎀</span><strong>第二份礼物</strong><small>给现在的你</small></button>
-      <button class="gift" data-gift="第三份礼物：今天你生日，你最大~满足你的一个愿望，向我许愿吧。"><span class="box-icon">💝</span><strong>第三份礼物</strong><small>给未来的我们</small></button>
+      <button class="gift" data-gift="早用早享受啊~~" data-open-icon="🎧" data-closed-icon="🎁"><span class="box-icon">🎁</span><strong>第一份礼物</strong><small>给现在的你</small></button>
+      <button class="gift" data-gift="向我许愿吧" data-open-icon="📜" data-closed-icon="🎀" data-note="true"><span class="box-icon">🎀</span><strong>第二份礼物</strong><small>给未来的我们</small></button>
     </div>
     <div class="gift-message" id="giftMessage">选一个礼物盒，看看里面有什么 ♡</div>
   </section>
@@ -1473,8 +1474,10 @@ document.querySelectorAll('.gift').forEach((button,index)=>{
   button.addEventListener('click',()=>{
     const opening=!button.classList.contains('opened');
     button.classList.toggle('opened');
-    $('#giftMessage').textContent=button.dataset.gift;
-    button.querySelector('.box-icon').textContent=opening?'💖':'🎁';
+    const message=$('#giftMessage');
+    message.textContent=opening?button.dataset.gift:'选一个礼物盒，看看里面有什么 ♡';
+    message.classList.toggle('note',opening&&button.dataset.note==='true');
+    button.querySelector('.box-icon').textContent=opening?button.dataset.openIcon:button.dataset.closedIcon;
     if(opening)releaseGiftRibbons(index);
   });
 });
