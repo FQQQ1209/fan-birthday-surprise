@@ -941,7 +941,7 @@ function renderQuiz(){
   const row=document.createElement('div');row.className='quiz-answer-row';
   const input=document.createElement('input');input.className='quiz-answer-input';input.type='text';input.autocomplete='off';input.placeholder=q.hint;input.setAttribute('aria-label',q.hint);
   const submit=document.createElement('button');submit.className='quiz-answer-submit';submit.type='button';submit.textContent='确认答案';
-  if(solved||attempts>=3){input.disabled=true;submit.disabled=true;}
+  if(solved||attempts>=1){input.disabled=true;submit.disabled=true;}
   const feedback=()=>{if(submit.disabled)return;const value=normalizeAnswer(input.value);if(!value){$('#quizFeedback').textContent='先写下你的答案吧 ♡';return;}
     const correct=q.accept.some(a=>normalizeAnswer(a)===value);
     if(correct){input.disabled=true;submit.disabled=true;input.style.borderColor='#a9c39b';if(!gameState.gateCorrect.includes(questionIndex)){gameState.gateCorrect.push(questionIndex);saveGame();}if(!gameState.answered.includes(questionIndex)){gameState.coins+=10;gameState.answered.push(questionIndex);saveGame();}
@@ -1614,10 +1614,13 @@ if(wishForm){
 }
 loadWishes();
 function initializeBirthdayFlow(){
-  if(birthdayPasswordVerified){if(Date.now()>=birthdayTarget.getTime())showBirthdayEnvelope();else{$('#countdownScreen').style.display='grid';$('#gameScreen').style.display='none';updateCountdown();}}
-  else if(Date.now()<midnightTarget.getTime()){$('#countdownScreen').style.display='grid';$('#gameScreen').style.display='none';updateCountdown();}
-  else{launchMidnightCelebration();$('#countdownScreen').style.display='none';$('#gameScreen').style.display='grid';renderWallet();renderQuiz();renderInventory();}
-  launchMidnightCelebration();
+  resetQuizProgress();
+  $('#countdownScreen').style.display='none';
+  $('#seasonGameScreen').style.display='none';
+  $('#gameScreen').style.display='grid';
+  renderWallet();
+  renderQuiz();
+  renderInventory();
 }
 initializeBirthdayFlow();
 let lastTouchSpark=0;
