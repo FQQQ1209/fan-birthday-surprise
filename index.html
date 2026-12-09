@@ -870,11 +870,7 @@ function launchMidnightCelebration(){
     setTimeout(()=>piece.remove(),7200);
   }
 }
-setInterval(()=>{
-  if(!birthdayPasswordVerified&&Date.now()>=midnightTarget.getTime()&&!seasonGameAutoStarted){seasonGameAutoStarted=true;launchMidnightCelebration();resetQuizProgress();showSeasonGame();}
-  else if($('#countdownScreen').style.display==='grid')updateCountdown();
-  launchMidnightCelebration();
-},1000);
+// 游戏与倒计时入口已停用：生日内容从首页信封直接开始。
 
 
 const quizData=[
@@ -1285,7 +1281,7 @@ $('#seasonNext').addEventListener('click',()=>{
  if(seasonStageIndex<seasonStages.length-1){seasonStageIndex++;renderSeasonStage();return;}
  $('#seasonGameScreen').style.display='none';$('#gameScreen').style.display='grid';renderWallet();renderQuiz();renderInventory();window.scrollTo({top:0,behavior:'smooth'});
 });
-seasonStartLoop();
+// 四季游戏已停用，不启动游戏动画循环。
 $('#goToQuiz').addEventListener('click',()=>{
   $('#countdownScreen').style.display='none';
   $('#seasonGameScreen').style.display='none';
@@ -1614,13 +1610,13 @@ if(wishForm){
 }
 loadWishes();
 function initializeBirthdayFlow(){
-  resetQuizProgress();
   $('#countdownScreen').style.display='none';
   $('#seasonGameScreen').style.display='none';
-  $('#gameScreen').style.display='grid';
-  renderWallet();
-  renderQuiz();
-  renderInventory();
+  $('#gameScreen').style.display='none';
+  $('#cover').style.display='grid';
+  $('#main').style.display='none';
+  $('#musicBtn').style.display='none';
+  window.scrollTo({top:0,behavior:'instant'});
 }
 initializeBirthdayFlow();
 let lastTouchSpark=0;
